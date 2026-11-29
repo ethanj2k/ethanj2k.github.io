@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Privacy Policy — Stencil Issue Templates for Jira</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/style.css"></head><body><nav><a href="/">Apps</a><a href="/docs/privacy-jira-issue-templates.html">Privacy policy</a><a href="/security.html">Security</a><a href="/dpa.html">DPA</a><a href="/terms.html">Terms of service</a><a href="/support.html">Support</a></nav><h1>Privacy Policy — Stencil Issue Templates for Jira</h1>
-<p><em>Effective: 6 September 2026</em></p>
+<p><em>Effective: 30 November 2026</em></p>
 <p>Stencil Issue Templates for Jira ("the app") is published on the Atlassian Marketplace by
 <strong>Two Little Moons Consulting</strong>, ABN 49 732 400 198, Penrith, NSW 2750,
 Australia ("we", "us"). Contact: support@twolittlemoons.com.</p>
@@ -56,6 +56,10 @@ administrator must switch that on for their project first; it is off by default.
   did.</li>
 <li><strong>Clearing the "Issue template" custom field</strong> on a work item, after using its value to
   choose a template.</li>
+<li><strong>The app's own UI modification contexts</strong> — a Jira record holding one entry per project
+  (the project id and the Create dialog), which tells Jira where to load the app's Create-dialog hook. It
+  holds project ids only, no work item content, and it is kept current when projects are
+  created, restored or deleted, and once a day.</li>
 </ul>
 <p>The app never transitions a work item and never deletes one, except in one case: if a project
 administrator explicitly enables <strong>roll back on failure</strong>, a partially-failed run deletes the
