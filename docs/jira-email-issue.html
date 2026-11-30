@@ -6,7 +6,7 @@
 <h3>1. Install</h3>
 <p>Install from the Marketplace listing, or in Jira go to <strong>Apps &rarr; Explore more apps</strong> and search for <em>Mailpost for Jira</em>. You need to be a Jira administrator.</p>
 <h3>2. Send your first email &mdash; no configuration needed</h3>
-<p>Out of the box Mailpost sends through Jira's own notification service. Nothing has to be set up, and no data leaves Atlassian.</p>
+<p>Mailpost sends through Jira's own notification service. Nothing has to be set up, and no data leaves Atlassian.</p>
 <ol>
 <li>Open any work item.</li>
 <li>Choose <strong>Mailpost &mdash; Email This Work Item</strong> from the work item's action menu (the <strong>&hellip;</strong> button).</li>
@@ -19,46 +19,74 @@
 <li>Create a template with a subject and body; insert work item fields as placeholders.</li>
 <li>Add a rule if you want a template sent automatically on a create, transition or update, with conditions.</li>
 </ol>
-<h3>4. Optional: bring your own email provider</h3>
-<p>This step is entirely optional and <strong>off by default</strong>. Turning it on lets mail leave from your own domain and enables inbound replies.</p>
+<h3>4. Optional: inbound mail</h3>
+<p>Off by default. Turn it on to have replies land on the work item they name as comments, and other mail become work items in a project you choose. You need an account with a mail service that has an inbound webhook; Postmark's inbound stream posts the format Mailpost reads. The service calls Mailpost, so receiving mail needs no egress.</p>
 <ol>
-<li>Go to <strong>Settings (cog) &rarr; Apps &rarr; Mailpost for Jira</strong>.</li>
-<li>Set the delivery provider to <strong>Postmark</strong>.</li>
-<li>Paste the <strong>Postmark server token</strong> from your own Postmark account. This is a third-party email provider credential that you own and can revoke at any time. Mailpost never asks for, stores or transmits an Atlassian password, API token or personal access token of any kind.</li>
-<li>Optionally copy the inbound webhook URL into Postmark so replies come back onto the work item.</li>
+<li>Go to <strong>Settings (cog) &rarr; Apps &rarr; Mailpost for Jira &rarr; Inbound mail</strong>.</li>
+<li>Generate the inbound secret and copy the webhook URL it shows. Treat that URL as a credential: it is shown once.</li>
+<li>Paste the URL into your mail service's inbound webhook setting.</li>
+<li>Switch on <strong>Accept inbound mail</strong>, optionally name a project for new work items, and save.</li>
 </ol>
 <h3>If something looks wrong</h3>
 <ul>
 <li><strong>The action is not on the work item.</strong> It is under the <strong>&hellip;</strong> menu rather than a button on the toolbar.</li>
-<li><strong>Mail is not arriving.</strong> With the default Jira provider, Jira will not deliver to anyone who cannot already see the work item. With Postmark, check the server token and that the sender signature is verified in Postmark.</li>
-<li><strong>Replies are not coming back.</strong> Inbound replies require the Postmark provider and the inbound webhook from step 4.</li>
+<li><strong>Mail is not arriving.</strong> Jira only notifies people with a Jira account, and will not deliver to anyone who cannot already see the work item. To reach someone outside Jira, see <a href="#outside-jira">below</a>.</li>
+<li><strong>Replies are not coming back.</strong> Check that inbound mail is switched on, that your mail service's webhook holds the current URL (generating a new secret changes it), and the <strong>Inbound mail</strong> tab's log, which gives the reason for anything refused.</li>
 </ul>
+<h2 id="outside-jira">Emailing people outside Jira</h2>
+<p>Mailpost sends every email through Jira's own notifications, and those only reach people with a Jira account. That is what keeps the app free of egress: it makes no outbound network request and nothing leaves Atlassian. To email a customer, supplier or anyone else without a Jira account, use <strong>Jira Automation</strong>, which is built into Jira Cloud and has a <strong>Send email</strong> action that accepts any address.</p>
+<h3>Recipe: a "Send email" rule</h3>
+<ol>
+<li>Go to <strong>Project settings &rarr; Automation</strong> (or <strong>Settings &rarr; System &rarr; Automation rules</strong> for a rule across several projects) and choose <strong>Create rule</strong>.</li>
+<li>Pick a trigger. <strong>Manual trigger from work item</strong> puts the rule in the work item's actions so someone can send it on demand, which is closest to Mailpost's own send. <strong>Work item transitioned</strong> or <strong>Work item created</strong> send automatically.</li>
+<li>Optionally add a condition, such as a JQL condition, so the rule only runs where it should.</li>
+<li>Add the action <strong>Send email</strong>.
+<ul>
+<li><strong>To</strong>: type the addresses, or a smart value that holds one, such as a text field with the customer's address: <code>{{issue.customfield_10050}}</code> (use your own field's id).</li>
+<li><strong>Subject</strong>: include the key, for example <code>[{{issue.key}}] {{issue.summary}}</code>.</li>
+<li><strong>Content</strong>: write the message with smart values such as <code>{{issue.summary}}</code>, <code>{{issue.status.name}}</code> and <code>{{issue.url}}</code>.</li>
+<li>Under <strong>More options</strong> you can set a From name and a Reply-to address.</li>
+</ul></li>
+<li>Name the rule and turn it on.</li>
+</ol>
+<p><strong>Replies can still come back to the work item.</strong> If Mailpost's inbound mail is on, set the rule's Reply-to to your mail service's inbound address. Because the subject carries the work item key, a reply lands on that work item as a comment, like any other inbound mail.</p>
+<p>Things to know: Automation rules count against your site's monthly automation usage; Mailpost templates, signatures and send log do not apply to mail Automation sends; and Jira's own address is still the sender.</p>
+<h3>What Mailpost no longer does</h3>
+<p>Earlier versions could send through a Postmark account a site connected. That option has been removed, so Mailpost no longer:</p>
+<ul>
+<li>sends to typed To, Cc or Bcc addresses, or keeps a BCC archive copy;</li>
+<li>attaches files or places inline images (attachments appear as links);</li>
+<li>sets a custom From address, From name or Reply-To;</li>
+<li>restricts outbound mail to a domain allow-list, because no mail leaves Jira's own users;</li>
+<li>stores a Postmark API key. Sites that had one stored have had it deleted, along with the Postmark settings.</li>
+</ul>
+<p>A rule or digest saved earlier with outside addresses still runs for its Jira recipients and reports how many addresses were not mailed; new outside addresses cannot be saved. <strong>Inbound mail is unchanged.</strong></p>
 <h2>Summary</h2>
-<p>Mailpost puts "Email this issue" in the issue actions menu and an "Email history" panel on the issue. Pick a template, choose who gets it — reporter, assignee, watchers, voters, named users, groups, project roles, the people in any user-picker field, or a typed address — and send. Every send is recorded on the issue, searchable across the site, and optionally posted back as a comment.</p>
+<p>Mailpost puts "Email this issue" in the issue actions menu and an "Email history" panel on the issue. Pick a template, choose who gets it — reporter, assignee, watchers, voters, named users, groups, project roles, or the people in any user-picker field — and send. Every send is recorded on the issue, searchable across the site, and optionally posted back as a comment.</p>
 <p>Beyond the manual send, Mailpost does the three things a team usually reaches for a second tool to get: <strong>rules</strong> that email automatically when something happens on a project, <strong>scheduled digests</strong> that mail a JQL filter's results on a cadence, and <strong>inbound mail</strong> that turns a reply into a comment on the issue it names.</p>
-<h2>The one decision to make before you install</h2>
-<p>Mailpost has two delivery paths, and you choose per site.</p>
-<p><strong>Jira's own notification mail</strong> is the default. No SMTP server, no API key, no mailbox, no third party, <strong>no egress</strong> — nothing about your issues leaves Atlassian. It reaches Jira accounts, groups and project roles.</p>
-<p><strong>A bring-your-own email provider</strong> (Postmark) is opt-in. Switch it on and Mailpost can also reach addresses with no Jira account, attach real files, place inline images, and accept inbound mail. Switching it on means data leaving Atlassian, to <code>api.postmarkapp.com</code> and nowhere else, and it means this app is no longer "Runs on Atlassian" for your site. It is off by default; a site that leaves it off makes no outbound request at all. The admin page states this where you make the decision, not in a footnote.</p>
+<h2>How the mail is sent</h2>
+<p>Every email goes through <strong>Jira's own notification mail</strong>. No SMTP server, no API key, no mailbox, no third party, <strong>no egress</strong> — Mailpost makes no outbound network request, and nothing about your issues leaves Atlassian.</p>
+<p>The trade-off, stated before you install rather than after: Jira's notification mail reaches <strong>people with a Jira account</strong> — users, groups, project roles and user-picker fields. It carries no file attachments (attachments appear as links) and it is sent from Jira's own address. To email someone outside Jira, use a Jira Automation rule with the built-in "Send email" action; the <a href="#outside-jira">docs</a> walk through it.</p>
 <h2>What it does</h2>
 <ul>
 <li><strong>Email an issue in two clicks</strong>, from the actions menu or the history panel.</li>
-<li><strong>Recipients that come from the issue.</strong> Reporter, assignee, watchers, voters, a user picker, groups, project roles resolved to their actual members, and any user-picker custom field on the issue — which is how JSM request participants and approvers are reached. Plus free-typed To / Cc / Bcc when the provider is on.</li>
+<li><strong>Recipients that come from the issue.</strong> Reporter, assignee, watchers, voters, a user picker, groups, project roles resolved to their actual members, and any user-picker custom field on the issue — which is how JSM request participants and approvers are reached.</li>
 <li><strong>Templates with logic, not scripting.</strong> <code>{{issue.summary}}</code>, <code>{{issue.customfield_10010}}</code>, <code>{{issue.Severity}}</code> by field name, <code>{{#if issue.assignee}}…{{else}}…{{/if}}</code>, <code>{{#unless}}</code>, <code>{{#each issue.comments}}</code>. No Velocity, no arbitrary code — a template cannot loop forever, read something it should not, or become an injection vector.</li>
 <li><strong>A visual editor and an HTML editor</strong>, switching between them on the same template. Whatever the visual editor produces is rebuilt from a safe list on the server before it is stored, and anything removed is named back to you.</li>
 <li><strong>Version history on every template.</strong> Each save appends a version; restoring one appends another rather than deleting anything, so what was live while a mistake was live stays on the record.</li>
 <li><strong>Automatic emails.</strong> Per-project rules on issue created, updated, transitioned, commented, or a named field changing — with optional JQL and status/type/label conditions, and a minimum interval so a busy issue cannot become a mail storm. A rule that would fire on every edit, or that could answer its own comment, is refused when you save it rather than at 3am.</li>
 <li><strong>Scheduled digests.</strong> A JQL filter mailed hourly, daily at an hour, or weekly on a day. Consecutive runs tile exactly, so an issue is in one digest and not the next.</li>
-<li><strong>Inbound email.</strong> Point your provider's inbound webhook at Mailpost and a reply naming an issue becomes a comment on it; mail with no issue key becomes an issue in the project you nominate. Authenticated with a shared secret, refused on redelivery, and guarded against loops — the app never ingests its own notifications, an out-of-office, or a bounce.</li>
-<li><strong>Reply and forward with quoted history</strong>, from the issue's email history.</li>
+<li><strong>Inbound email.</strong> Point a mail service's inbound webhook at Mailpost — Postmark's inbound stream posts the format it reads; you need your own account there — and a reply naming an issue becomes a comment on it; mail with no issue key becomes an issue in the project you nominate. The service calls Mailpost, so receiving mail needs no egress either. Authenticated with a shared secret, refused on redelivery, and an out-of-office or a bounce is never filed.</li>
+<li><strong>Reply and forward with quoted history</strong>, from the issue's email history. Available while senders may edit the body (on by default), for emails sent while that is on.</li>
 <li><strong>Per-user signatures</strong>, replacing the site signature rather than stacking on it.</li>
+<li><strong>A daily sending limit</strong> of 200 emails per site (50 during an evaluation), counted per recipient across every path and reset at midnight UTC, as a safeguard against abuse. Email support@twolittlemoons.com if your team needs more; we raise it per site.</li>
 <li><strong>Every email is both HTML and plain text</strong>, rendered from one source and always in agreement. Descriptions and comments are converted from Atlassian Document Format by our own renderer: headings, lists, tables, code blocks, panels, quotes, mentions, status lozenges and attachment markers all survive.</li>
 <li><strong>Escaping is the renderer's job, not the template author's.</strong> Every value from an issue is escaped by construction, links are limited to safe schemes, and subjects are stripped of control characters so nothing can inject a second mail header.</li>
 <li><strong>An audit trail that answers both questions.</strong> A send log on the issue (who, when, to whom, which template, delivered or not), a site-wide searchable history, an inbound log with the reason anything was refused, and a configuration audit log recording <em>which settings changed and by whom</em> — field names only, never their values.</li>
 <li><strong>Service Management.</strong> Email the customer and request participants; post the copy as a customer-visible reply or an internal note. Inbound comments are internal unless you opt in, because the sender of an inbound message cannot be verified. Nothing inbound needs an agent seat.</li>
 </ul>
 <h2>Permissions, plainly</h2>
-<p>Scopes: <code>read:jira-work</code>, <code>read:jira-user</code>, <code>read:issue:jira</code>, <code>read:comment:jira</code>, <code>read:comment.property:jira</code>, <code>read:issue-type:jira</code>, <code>read:user:jira</code>, <code>read:group:jira</code>, <code>read:project:jira</code>, <code>read:project-role:jira</code>, <code>read:field:jira</code>, <code>write:jira-work</code>, <code>send:notification:jira</code>, <code>write:comment:jira</code>, <code>write:comment.property:jira</code>, <code>write:issue:jira</code>, <code>storage:app</code>, and — only when you enable the provider — network access to <code>api.postmarkapp.com</code>.</p>
+<p>Scopes: <code>read:jira-work</code>, <code>read:jira-user</code>, <code>read:issue:jira</code>, <code>read:comment:jira</code>, <code>read:comment.property:jira</code>, <code>read:issue-type:jira</code>, <code>read:user:jira</code>, <code>read:group:jira</code>, <code>read:project:jira</code>, <code>read:project-role:jira</code>, <code>read:field:jira</code>, <code>write:jira-work</code>, <code>send:notification:jira</code>, <code>write:comment:jira</code>, <code>write:comment.property:jira</code>, <code>write:issue:jira</code>, <code>storage:app</code>. No network access: the app declares no external hosts.</p>
 <p><code>write:jira-work</code> is broader than what the app does, and it is there for a specific reason: Jira does not honour the narrower granular write scopes for an <strong>app-authored</strong> write, and inbound mail and rules have no signed-in user to write as. We verified this on a live site — with only the granular scopes, an app-authored comment answers <code>401 "scope does not match"</code>.</p>
 <p>Because the scope is broader than the behaviour, the behaviour is pinned by a test rather than by this paragraph: the codebase issues <strong>no PUT and no DELETE to Jira</strong>, never touches <code>/transitions</code> or <code>/assignee</code>, and POSTs only to <code>/notify</code>, <code>/comment</code>, <code>/issue</code> and the two search endpoints. Mailpost cannot edit, transition, reassign or delete anything.</p>
 <h2>What it does not do</h2>
@@ -67,7 +95,8 @@
 <li><strong>No minute-level scheduling.</strong> Forge has no cron. Digests are hourly, daily at an hour, or weekly on a day — all UTC.</li>
 <li><strong>A digest's search runs as the app</strong>, because Forge cannot run a scheduled search as the person who configured it. It is confined to the digest's own project, and any issue with an issue-level security level is left out and counted.</li>
 <li><strong>Inbound mail cannot transition an issue or write a field.</strong> It can add a comment or create an issue, and that is all. Inbound is authenticated by a shared secret, not by the sender, and we are not willing to let an unverified email do more than that.</li>
-<li><strong>One email provider</strong>, not a mailbox connector. If your requirement is "poll this existing Exchange mailbox", Mailpost is not that tool.</li>
+<li><strong>No mail to addresses outside Jira, no file attachments, no custom From address.</strong> Every email is a Jira notification, so it reaches Jira users and is sent from Jira's address. For mail to people outside Jira, a Jira Automation "Send email" rule does it; the docs have the recipe.</li>
+<li><strong>Not a mailbox connector.</strong> If your requirement is "poll this existing Exchange mailbox", Mailpost is not that tool.</li>
 <li><strong>No AI.</strong> Deliberately.</li>
 </ul>
 <h2>Pricing</h2>
@@ -113,12 +142,12 @@
 </tr>
 </tbody>
 </table>
-<p>A 25-person team pays <strong>US$15/month</strong> instead of US$50. A 100-seat site pays <strong>US$60</strong> instead of US$190. A five-person team pays <strong>US$3/month</strong>, against US$10 or US$40 for the same team on either of the incumbent’s editions.</p>
-<p>Why we can charge this: the incumbent runs its own mail infrastructure — servers, mailbox connectors, queues, deliverability and the support load that comes with it — and the price has to carry that. Mailpost hands the message to Atlassian's pipeline, or to a provider you already pay for, and stores a few kilobytes in Forge storage. There is no infrastructure of ours for you to fund.</p>
+<p>A 25-person team pays <strong>US$15/month</strong> instead of US$50. A 100-seat site pays <strong>US$60</strong> instead of US$190. A five-person team pays <strong>US$3/month</strong>, against US$10 or US$40 for the same team on either of the incumbent's editions.</p>
+<p>Why we can charge this: the incumbent runs its own mail infrastructure — servers, mailbox connectors, queues, deliverability and the support load that comes with it — and the price has to carry that. Mailpost hands the message to Atlassian's pipeline and stores a few kilobytes in Forge storage. There is no infrastructure of ours for you to fund.</p>
 <p>Two honest notes. Above roughly 1,000 seats the incumbent's taper can land below our flat US$0.20 — price-check both. And their Advanced edition exists partly to sell faster inbound processing and faster support; with Mailpost those are not something you can buy, because they are not something we throttle.</p>
 <h2>How we compare</h2>
 <p>Feature-for-feature against Email This Issue (4.4★, ~5,700 installs) Mailpost matches the day-to-day job and goes further on the things their own reviewers ask for: <strong>scheduled digests</strong> (they have none, on either platform), <strong>template version history</strong> (none), <strong>per-user signatures on Cloud</strong> (none), <strong>rate limiting to prevent mail storms</strong> (none), a <strong>configuration audit log</strong> (theirs is a paid upsell), and <strong>inbound processing that is not queued behind other customers</strong> — their documentation puts the Standard baseline at 5–7 minutes "depending on the actual load of all customers".</p>
-<p>They remain ahead on mailbox breadth (POP3/IMAP/Gmail/Microsoft 365/S/MIME), on setting fields and running transitions from inbound mail, and on ten years of maturity. The full matrix, with their live pricing and the Forge limits we cannot work around, is in <code>COMPETITORS.md</code>.</p>
+<p>They remain ahead on mailbox breadth (POP3/IMAP/Gmail/Microsoft 365/S/MIME), on mail to addresses outside Jira with real attachments and a custom sender, on setting fields and running transitions from inbound mail, and on ten years of maturity. The full matrix, with their live pricing and the Forge limits we cannot work around, is in <code>COMPETITORS.md</code>.</p>
 <p>One more thing worth knowing when you compare: their Cloud app is an Atlassian <strong>Connect</strong> app, and Connect reaches end of support in December 2026. Their published migration status still lists Jira event handling and their backend layer as "Planned". Mailpost is Forge-native today.</p>
 <h2>Comparisons</h2>
 <p><a href="/alternatives/email-this-issue.html">Mailpost compared with Email This Issue</a>: price, features, where each is stronger, and how Mailpost handles the common complaints.</p>
