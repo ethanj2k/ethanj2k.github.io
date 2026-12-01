@@ -99,14 +99,15 @@ stored by us.</p>
 <h2>What Ditto does not do</h2>
 <p>We would rather you read this here than find out afterwards.</p>
 <ul>
-<li><strong>It does not copy a project.</strong> There is no copy-project API on Jira Cloud
-  (<a href="https://jira.atlassian.com/browse/JRACLOUD-83539">JRACLOUD-83539</a>) — not for us and
-  not for anyone. Ditto clones <strong>work items</strong>, in bulk and across project types. It
-  does not copy schemes, workflows, screens, permissions, board configuration or
-  automation rules.</li>
-<li><strong>Status, resolution and history are not copied.</strong> Copies start at the beginning of
-  the target project's workflow. Jira does not let an app set a status at creation, and
-  a copy that claimed to be "Done" would be worse than one that did not try.</li>
+<li><strong>It does not copy a project.</strong> Jira Cloud has no copy-project API
+  (<a href="https://jira.atlassian.com/browse/JRACLOUD-83539">JRACLOUD-83539</a>); apps that copy
+  projects rebuild one from its schemes, workflows, boards and work items. Ditto clones
+  <strong>work items</strong>, in bulk and across project types. It does not copy schemes, workflows,
+  screens, permissions, board configuration or automation rules.</li>
+<li><strong>Status, resolution and history are not copied.</strong> Every copy starts in the first
+  status of the target project's workflow. Jira does not let an app set a status at
+  creation; some cloners move each copy through the workflow afterwards, and Ditto does
+  not. If your copies must arrive already in progress or done, Ditto will not do that.</li>
 <li><strong>Sprint placement is not available on every site.</strong> The Jira Software board API is
   not reliably reachable by Forge apps; where it is refused, your clone still runs, the
   copies land in the backlog, and the job says so explicitly.</li>
@@ -148,7 +149,7 @@ above 100. One edition — everything on this page is included.</p>
 </tr>
 <tr>
 <td>~1,000</td>
-<td>—</td>
+<td>$0.69</td>
 <td>$0.64</td>
 <td>$0.49</td>
 <td><strong>$0.28</strong></td>

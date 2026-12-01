@@ -17,30 +17,30 @@
 <p><a href="https://marketplace.atlassian.com/apps/2057250912/ditto-bulk-deep-clone-for-jira"><strong>Ditto on the Atlassian Marketplace &rarr;</strong></a></p>
 
 <h2>Price per user</h2>
-<p>Monthly prices in US dollars, per user, from each app's Marketplace pricing tab. Deep Clone's figure was checked in September 2026; check their listing for today's numbers.</p>
+<p>Monthly prices in US dollars, per user, from each app's Marketplace pricing tab. Deep Clone's figures were checked on 2 December 2026; check their listing for today's numbers.</p>
 <div class="scroll"><table>
 <tr><th>Users</th><th>Ditto</th><th>Deep Clone for Jira</th></tr>
 <tr><td>1&ndash;10</td><td><strong>Free</strong></td><td>Free</td></tr>
 <tr><td>11&ndash;100</td><td><strong>US$0.55</strong></td><td>US$1.33</td></tr>
-<tr><td>Around 1,000</td><td><strong>about US$0.28</strong> (falls in every band above 100)</td><td>see their pricing tab</td></tr>
+<tr><td>Around 1,000</td><td><strong>about US$0.28</strong> (falls in every band above 100)</td><td>about US$0.69</td></tr>
 </table></div>
 <p>Ditto has one edition: everything on this page is included at every size.</p>
 
 <h2>Side by side</h2>
-<p>Deep Clone's column is taken from its own Marketplace listing, read in November 2026.</p>
+<p>Deep Clone's column is taken from its own Marketplace listing, read in November 2026, and its documentation and release notes, re-read in December 2026.</p>
 <div class="scroll"><table>
 <tr><th></th><th>Ditto</th><th>Deep Clone for Jira</th></tr>
 <tr><td>Deep clone a work item with its sub-tasks, or an epic with its children</td><td>Yes, up to ten levels deep; the copied hierarchy hangs off the copies, not the originals</td><td>Yes</td></tr>
 <tr><td>Bulk clone from a search</td><td>Yes, up to <strong>2,000</strong> work items per job</td><td>Yes, up to 100,000 work items per clone</td></tr>
-<tr><td>Team-managed &harr; company-managed</td><td>Yes. Fields are matched by name and type against the target's create screen; dropdown, version, component and priority values are matched by name</td><td>Yes</td></tr>
+<tr><td>Team-managed &harr; company-managed</td><td>Yes. Fields are matched by name and type against the target's create screen; dropdown, version, component and priority values are matched by name</td><td>Yes, between all project types; a field comes across when its name is spelled the same in both projects</td></tr>
 <tr><td>Preview of what won't come across, before anything is written</td><td>Yes: fields with no home in the target, oversized attachments and missing sprints are named, then listed again in the job log</td><td>Edit the clones before they are created</td></tr>
 <tr><td>Attachments</td><td>Yes, 10 MB per file by default</td><td>See their documentation</td></tr>
 <tr><td>Issue links and web links</td><td>Yes. Links between work items in the same job point at the copies</td><td>See their documentation</td></tr>
 <tr><td>Rename as you copy, set a field on every copy</td><td>Yes</td><td>Yes, and transform field values</td></tr>
 <tr><td>Comments</td><td>Optional, off by default; shown under the name of whoever ran the clone</td><td>Yes</td></tr>
-<tr><td>Status</td><td><strong>No.</strong> Copies start in the target workflow's first status</td><td>Yes</td></tr>
+<tr><td>Status</td><td><strong>No.</strong> Copies start in the target workflow's first status</td><td>Yes: each copy is moved to the original's status by following up to ten workflow transitions (added December 2026)</td></tr>
 <tr><td>Sprints</td><td>Best effort, by sprint name, where the site lets Forge apps reach the board API</td><td>Yes, including as part of project templates</td></tr>
-<tr><td>Copy a whole project, including configuration</td><td><strong>No</strong></td><td>Yes</td></tr>
+<tr><td>Copy a whole project, including configuration</td><td><strong>No</strong></td><td>Yes: schemes, workflows, components, versions, and the boards and filters of company-managed projects. By its own documentation, automation rules and work item layouts are not copied</td></tr>
 <tr><td>Clone between Jira Cloud sites</td><td><strong>No</strong></td><td>Yes</td></tr>
 <tr><td>Presets, workflow post functions, automation actions</td><td><strong>No</strong></td><td>Yes</td></tr>
 <tr><td>Find what a job created</td><td>Yes, in JQL: <code>dittoJob ~ "&lt;job id&gt;"</code></td><td>See their documentation</td></tr>
@@ -51,9 +51,9 @@
 <h2 id="weaker">Where Ditto is weaker</h2>
 <p>Deep Clone does a lot more. Choose it if you need any of these:</p>
 <ul>
-<li><strong>Project cloning and project templates.</strong> Ditto clones work items only, not schemes, workflows, screens, permissions, boards or automation rules.</li>
+<li><strong>Status.</strong> Deep Clone now moves each copy to the original's status by following up to ten workflow transitions. Every Ditto copy starts in the target workflow's first status, and Ditto does not copy resolution, history or worklogs. If your copies need to arrive already in progress or done, this is the gap you will notice first.</li>
+<li><strong>Project cloning and project templates.</strong> Deep Clone rebuilds a company-managed project's schemes, workflows, boards and filters. Ditto clones work items only, not schemes, workflows, screens, permissions, boards or automation rules.</li>
 <li><strong>Cloning between Jira sites</strong>, or migrating and consolidating sites. Ditto works within one site.</li>
-<li><strong>Status and history.</strong> Ditto's copies start in the target workflow's first status; it does not copy resolution, history or worklogs.</li>
 <li><strong>Comments attributed properly.</strong> Ditto's copied comments appear under the name of whoever ran the clone, which is why they are off by default.</li>
 <li><strong>Scale.</strong> Ditto takes 2,000 work items per job and 10 MB per attachment by default. Larger selections are refused with the number in the message; larger files are listed with their sizes.</li>
 <li><strong>Automation.</strong> Ditto has no presets, post functions or automation actions; every clone is started by a person.</li>
@@ -63,17 +63,17 @@
 <p>If what you need is to copy work items, with their sub-tasks, children, attachments and links, between projects on the same site, Ditto does that for well under half the price.</p>
 
 <h2>Common complaints in Deep Clone's reviews, and how Ditto handles them</h2>
-<p>From the 1&ndash;3 star reviews on Deep Clone's Marketplace listing, read in September 2026. Most of its 13 one-star reviews have no text, so this list is short.</p>
+<p>From the 1&ndash;3 star reviews on Deep Clone's Marketplace listing, read in September 2026 and re-checked in December 2026, when there were none newer than April 2025. Most of its 13 one-star reviews have no text, so this list is short.</p>
 <div class="scroll"><table>
 <tr><th>What reviewers raised</th><th>What Ditto does</th></tr>
 <tr><td>&ldquo;A bit expensive&rdquo; (2023, in an otherwise positive review).</td><td>US$0.55 per user for 11&ndash;100 users against US$1.33, free to 10, and one edition with nothing held back.</td></tr>
-<tr><td>&ldquo;Not able to copy the sprints and the board&rdquo; (2025).</td><td>Ditto places copies in a sprint of the same name on the target board where Forge allows it, prefers an open sprint, and won't put work into a finished one. It cannot copy board configuration either; nobody can, as there is no API for it.</td></tr>
+<tr><td>&ldquo;Not able to copy the sprints and the board&rdquo; (2025).</td><td>Ditto places copies in a sprint of the same name on the target board where Forge allows it, prefers an open sprint, and won't put work into a finished one. Ditto does not copy board configuration. Deep Clone's project clone does copy the boards and filters of company-managed projects, so if the board itself is what you need, Deep Clone is the better choice.</td></tr>
 <tr><td>&ldquo;App never worked&rdquo; (2024).</td><td>We can't diagnose a one-line review, but Ditto is built so that one bad field doesn't sink a job: when the target refuses a value, Ditto drops exactly the field Jira named, retries, and records what it left empty. Jobs pause on rate limits and resume where they stopped, and a re-run never creates a second copy.</td></tr>
 </table></div>
 
 <h2>Switching</h2>
 <p>Apart from any presets or post functions you have set up in Deep Clone, there is nothing to migrate. Install Ditto alongside Deep Clone, try it on the clones you do most often, and keep whichever suits you. Ditto appears in the &hellip; menu on every work item and in the work item navigator's bulk actions.</p>
 <p><a href="https://marketplace.atlassian.com/apps/2057250912/ditto-bulk-deep-clone-for-jira"><strong>Try Ditto from the Marketplace &rarr;</strong></a> &middot; <a href="/docs/jira-bulk-clone.html">Documentation</a> &middot; <a href="/docs/privacy-jira-bulk-clone.html">Privacy policy</a> &middot; <a href="/alternatives/clone-plus.html">Ditto compared with Clone Plus</a></p>
-<p class="note">Deep Clone for Jira is a product of codefortynine and a trademark of its owner. We are not affiliated with codefortynine. Its features, price, install count and reviews are as published on its Marketplace listing when we checked (prices September 2026, features November 2026) and may have changed since; corrections are welcome at support@twolittlemoons.com.</p>
+<p class="note">Deep Clone for Jira is a product of codefortynine and a trademark of its owner. We are not affiliated with codefortynine. Its features, price, install count and reviews are as published on its Marketplace listing when we checked (prices and reviews December 2026; features November 2026, with status, project cloning and team-managed support re-read in December 2026) and may have changed since; corrections are welcome at support@twolittlemoons.com.</p>
 <footer>Published by Two Little Moons Consulting (ABN 49 732 400 198), Australia. Contact: support@twolittlemoons.com</footer>
 </body></html>

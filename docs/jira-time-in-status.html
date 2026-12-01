@@ -30,9 +30,10 @@
 <p>Status Clock replays each issue&rsquo;s own Jira history to work out how long it spent in
 every status, in every person&rsquo;s hands and in every sprint, and measures it on a working
 calendar your team defines — several shifts a day, different hours per weekday,
-holidays and half days, per project. Then it does the thing the time-in-status apps do
-not do: it runs your SLAs on the same clock, with start, pause and stop conditions,
-targets by issue type and priority, and breach and at-risk detection.</p>
+holidays and half days, per project. Then it runs your SLAs on the same clock, as a
+full SLA engine rather than a report: start, pause and stop conditions, goals by issue
+type and priority inside one SLA, breach and at-risk detection, and each issue's SLA
+standing searchable in JQL.</p>
 <p>It runs entirely on Atlassian&rsquo;s infrastructure. No data leaves.</p>
 <h2>What you get</h2>
 <p><strong>Time in status, told honestly</strong>
@@ -82,16 +83,18 @@ tisCycleTime &gt; 40 ORDER BY tisCycleTime DESC
 <p>Add a label on breach and Jira Automation has a native trigger to hang a rule on —
 notify Slack, escalate the priority, page someone. It is added once, on the transition
 into breach, never on every re-check.</p>
-<p><strong>Reports you can actually move around</strong>
-- By status, grouped, two-dimensional pivot, per issue, over time, transitions, entry
-  and exit dates, and SLA compliance.
-- Group by assignee, team, issue type, priority, project, epic, sprint, status, label,
-  component, fix version or resolution.
-- Bar, stacked bar, pie, line and a histogram, on any report.
-- Conditional highlighting, multi-column sorting, and a summary row on every table.
-- CSV export with a configurable field separator and decimal mark, at full precision,
+<p><strong>Reports you can actually move around</strong></p>
+<ul>
+<li>By status, grouped, two-dimensional pivot, per issue, over time, transitions, entry
+  and exit dates, and SLA compliance.</li>
+<li>Group by assignee, team, issue type, priority, project, epic, sprint, status, label,
+  component, fix version or resolution.</li>
+<li>Bar, stacked bar, pie, line and a histogram, on any report.</li>
+<li>Sort on any column, and a summary row on every table.</li>
+<li>CSV export with a configurable field separator and decimal mark, at full precision,
   carrying every measured value — so it opens correctly in a German or Brazilian Excel
-  and you can do arithmetic on it.</p>
+  and you can do arithmetic on it.</li>
+</ul>
 <p><strong>Fast, and honest about it</strong>
 Issues are read once and aggregated many times. Changing the report, the grouping, the
 metric, the statistic, the unit, the sort or the chart redraws immediately without
@@ -130,8 +133,9 @@ A global page, a project page, an issue panel, and two dashboard gadgets.</p>
 <p><strong>Free for up to 10 users. $0.62 per user per month after that</strong>, falling with size.
 One edition; everything on this page is in it.</p>
 <p>At 100 users that is $55 a month against $115 for SaaSJet Time in Status, $120 for OBSS
-Timepiece and $182 for Time to SLA — and those are three apps where this is one. A team
-that wants time-in-status <em>and</em> SLA today buys two of them.</p>
+Timepiece and $182 for Time to SLA. Some of those now include SLA reports; Status Clock
+includes a full SLA engine — goals by priority, at-risk detection, and SLA standing you
+can search in JQL — at no extra cost.</p>
 <h2>Comparisons</h2>
 <ul>
 <li><a href="/alternatives/timepiece-time-in-status.html">Status Clock compared with Timepiece (OBSS)</a></li>
