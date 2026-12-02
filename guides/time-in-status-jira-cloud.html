@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to see how long a Jira issue spent in each status (Jira Cloud)</title>
+<meta name="description" content="Three ways to measure time in status in Jira Cloud: the issue history, the board&#x27;s time-in-status insight and control chart, and JQL, plus when an app is worth it.">
+<link rel="canonical" href="https://ethanj2k.github.io/guides/time-in-status-jira-cloud.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Two Little Moons Consulting">
+<meta property="og:title" content="How to see how long a Jira issue spent in each status">
+<meta property="og:description" content="Three ways to measure time in status in Jira Cloud: the issue history, the board&#x27;s time-in-status insight and control chart, and JQL, plus when an app is worth it.">
+<meta property="og:url" content="https://ethanj2k.github.io/guides/time-in-status-jira-cloud.html">
+<meta property="og:image" content="https://ethanj2k.github.io/assets/jira-time-in-status/banner-1120x548.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css"></head><body>
+<nav><a href="/">Apps</a><a href="/privacy.html">Privacy policy</a><a href="/security.html">Security</a><a href="/dpa.html">DPA</a><a href="/terms.html">Terms of service</a><a href="/support.html">Support</a></nav>
+<h1>How to see how long a Jira issue spent in each status</h1>
+<p>"How long has this been in review?" and "what is our average time in each status this sprint?" are two of the most common Jira questions. Jira Cloud answers part of them on its own. Here is what it gives you, and where it stops.</p>
+<h2>What Jira does on its own</h2>
+<ul>
+<li><strong>The work item's History.</strong> Open the work item and choose <em>History</em> under Activity. Every status change is listed with its time. Fine for one work item; you do the subtraction yourself.</li>
+<li><strong>The board's time-in-status insight</strong> (company-managed boards). Board insights show the average time work items spend in each status.</li>
+<li><strong>The control chart</strong> (company-managed spaces: Reports, then Control chart). It plots cycle time or lead time for the columns and statuses you select, with the average, a rolling average and the standard deviation. It measures calendar time, and is a chart rather than a per-work-item table you can export.</li>
+<li><strong>JQL on history.</strong> <code>status CHANGED TO "In Review" DURING (startOfWeek(), now())</code> or <code>status WAS "Blocked" ON "2026-11-30"</code> find <em>which</em> work items were in a status. JQL never tells you <em>how long</em>.</li>
+</ul>
+<h2>When an app is worth it</h2>
+<p>When you need the duration itself for every work item, totals and averages you can sort and export, time measured in working hours rather than calendar hours, or the same numbers broken down by assignee or sprint. That is what time-in-status apps on the Atlassian Marketplace do; several exist, at different prices.</p>
+<h2>One option: Status Clock</h2>
+<p><em>Disclosure: Status Clock is our app.</em> Status Clock replays each work item's own history and reports the time spent in every status, as elapsed time or working time on a calendar you define (shifts, holidays, half days, a calendar per project), with the median and 85th and 95th percentiles alongside the average. It also runs SLAs on the same clock. It does not have a yearly breakdown, and it has no report builder for arbitrary extra fields.</p>
+<p><a href="https://marketplace.atlassian.com/apps/799194015/status-clock-time-in-status-sla-for-jira"><strong>Status Clock on the Atlassian Marketplace &rarr;</strong></a> &middot; <a href="/alternatives/timepiece-time-in-status.html">How it compares with Timepiece</a></p>
+<p class="note">Jira, Jira Service Management and Atlassian are trademarks of Atlassian. Jira's built-in features are described from Atlassian's documentation as of December 2026; menus move, so check your own site.</p>
+<footer>Published by Two Little Moons Consulting (ABN 49 732 400 198), Australia. Contact: support@twolittlemoons.com</footer>
+</body></html>

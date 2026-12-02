@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to email a Jira issue to someone (Jira Cloud)</title>
+<meta name="description" content="Ways to email a Jira work item in Jira Cloud: Share, an Automation &quot;Send email&quot; rule, Jira Service Management replies, and when an app helps.">
+<link rel="canonical" href="https://ethanj2k.github.io/guides/email-a-jira-issue.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Two Little Moons Consulting">
+<meta property="og:title" content="How to email a Jira issue to someone">
+<meta property="og:description" content="Ways to email a Jira work item in Jira Cloud: Share, an Automation &quot;Send email&quot; rule, Jira Service Management replies, and when an app helps.">
+<meta property="og:url" content="https://ethanj2k.github.io/guides/email-a-jira-issue.html">
+<meta property="og:image" content="https://ethanj2k.github.io/assets/jira-email-issue/banner-1120x548.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css"></head><body>
+<nav><a href="/">Apps</a><a href="/privacy.html">Privacy policy</a><a href="/security.html">Security</a><a href="/dpa.html">DPA</a><a href="/terms.html">Terms of service</a><a href="/support.html">Support</a></nav>
+<h1>How to email a Jira issue to someone</h1>
+<p>Sending a Jira work item to someone by email comes up constantly: a stakeholder who wants an update, a customer who needs the details, a manager who wants a weekly list. Jira Cloud covers some of this out of the box.</p>
+<h2>What Jira does on its own</h2>
+<ul>
+<li><strong>Share.</strong> The share button on a work item sends a link, with a note, to a person or team. The recipient needs access to the work item to open it.</li>
+<li><strong>Jira Automation, "Send email".</strong> A rule can send an email when something happens, to Jira users or to any email address, including people outside your organisation, with smart values such as <code>{{issue.summary}}</code> in the subject and body. You write one rule per kind of email, and the body lives inside the rule.</li>
+<li><strong>Jira Service Management</strong> emails the customer when an agent replies on a request, and request participants can be added by email.</li>
+</ul>
+<h2>When an app is worth it</h2>
+<p>When people want to pick a template and send from the work item itself, keep a record on the work item of what was emailed to whom, or mail the results of a JQL search on a schedule without building and maintaining a rule for each.</p>
+<h2>One option: Mailpost</h2>
+<p><em>Disclosure: Mailpost is our app.</em> Mailpost adds "Email this work item" to the work item's actions menu, with templates, per-project rules, scheduled JQL digests and an email history panel on the work item. It sends through Jira's own notifications, so it reaches people with a Jira account, without file attachments and from Jira's own address. To email people outside Jira, the Automation "Send email" action above is the right tool.</p>
+<p><a href="https://marketplace.atlassian.com/apps/1176056384/mailpost-for-jira"><strong>Mailpost on the Atlassian Marketplace &rarr;</strong></a> &middot; <a href="/docs/jira-email-issue.html#outside-jira">The Automation recipe for outside addresses</a></p>
+<p class="note">Jira, Jira Service Management and Atlassian are trademarks of Atlassian. Jira's built-in features are described from Atlassian's documentation as of December 2026; menus move, so check your own site.</p>
+<footer>Published by Two Little Moons Consulting (ABN 49 732 400 198), Australia. Contact: support@twolittlemoons.com</footer>
+</body></html>

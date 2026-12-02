@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to clone a Jira epic with all its child issues (Jira Cloud)</title>
+<meta name="description" content="Cloning an epic with its children in Jira Cloud: the built-in Clone options, Automation, bulk move and CSV, and when a cloning app helps.">
+<link rel="canonical" href="https://ethanj2k.github.io/guides/clone-epic-with-children.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Two Little Moons Consulting">
+<meta property="og:title" content="How to clone a Jira epic with all its child issues">
+<meta property="og:description" content="Cloning an epic with its children in Jira Cloud: the built-in Clone options, Automation, bulk move and CSV, and when a cloning app helps.">
+<meta property="og:url" content="https://ethanj2k.github.io/guides/clone-epic-with-children.html">
+<meta property="og:image" content="https://ethanj2k.github.io/assets/jira-bulk-clone/banner-1120x548.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css"></head><body>
+<nav><a href="/">Apps</a><a href="/privacy.html">Privacy policy</a><a href="/security.html">Security</a><a href="/dpa.html">DPA</a><a href="/terms.html">Terms of service</a><a href="/support.html">Support</a></nav>
+<h1>How to clone a Jira epic with all its child issues</h1>
+<p>Copying an epic together with its stories and sub-tasks, for a new release, a new client or a new team, is a common need. Jira Cloud now does part of it natively.</p>
+<h2>What Jira does on its own</h2>
+<ul>
+<li><strong>Clone.</strong> From the work item's <em>&middot;&middot;&middot;</em> menu, choose Clone. Under <em>Include</em> you can choose to copy attachments, links, sub-tasks and, for an epic, its child work items. You need the Create work items permission.</li>
+<li><strong>Automation.</strong> A rule can clone a work item, then branch over its sub-tasks or children and clone each one with the new parent set from <code>{{createdIssue.key}}</code>. Atlassian documents this pattern; it takes some care to keep the new children attached to the new parent.</li>
+<li><strong>Bulk change, Move</strong> moves many work items to another space. It moves them; it does not copy.</li>
+<li><strong>CSV export and import</strong> works between spaces and sites, but you map fields by hand and links between work items are lost.</li>
+</ul>
+<h2>When an app is worth it</h2>
+<p>When the hierarchy is deeper than an epic and its children (stories with their sub-tasks under them), when you need every work item a JQL search returns copied in one go, or when you copy between team-managed and company-managed spaces, where fields and work types do not match one to one.</p>
+<h2>One option: Ditto</h2>
+<p><em>Disclosure: Ditto is our app.</em> Ditto copies a work item with everything under it, up to ten levels deep, or every work item a JQL search returns, up to 2,000 per job, into the same or another space, including between team-managed and company-managed spaces, matching fields by name and type. Copies start in the target workflow's first status, and Ditto does not copy board configuration.</p>
+<p><a href="https://marketplace.atlassian.com/apps/2057250912/ditto-bulk-deep-clone-for-jira"><strong>Ditto on the Atlassian Marketplace &rarr;</strong></a> &middot; <a href="/alternatives/deep-clone-for-jira.html">How it compares with Deep Clone for Jira</a></p>
+<p class="note">Jira, Jira Service Management and Atlassian are trademarks of Atlassian. Jira's built-in features are described from Atlassian's documentation as of December 2026; menus move, so check your own site.</p>
+<footer>Published by Two Little Moons Consulting (ABN 49 732 400 198), Australia. Contact: support@twolittlemoons.com</footer>
+</body></html>
