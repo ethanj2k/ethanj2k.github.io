@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitLab Connector for Jira for Jira Cloud: a replacement after Data Center</title>
+<meta name="description" content="GitLab Connector for Jira (votazz) has no Cloud version. What it did, and what Git Links for Jira covers and does not on Jira Cloud, including smart commits for transitions and time.">
+<link rel="canonical" href="https://ethanj2k.github.io/alternatives/gitlab-connector-for-jira-cloud.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Two Little Moons Consulting">
+<meta property="og:title" content="GitLab Connector for Jira on Jira Cloud: a replacement after Data Center">
+<meta property="og:description" content="GitLab Connector for Jira is Data Center only. An honest feature-by-feature look at Git Links for Jira as its Cloud replacement.">
+<meta property="og:url" content="https://ethanj2k.github.io/alternatives/gitlab-connector-for-jira-cloud.html">
+<meta property="og:image" content="https://ethanj2k.github.io/assets/jira-git-links/banner-1120x548.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css"></head><body>
+<nav><a href="/">Apps</a><a href="/privacy.html">Privacy policy</a><a href="/security.html">Security</a><a href="/dpa.html">DPA</a><a href="/terms.html">Terms of service</a><a href="/support.html">Support</a></nav>
+<h1>GitLab Connector for Jira for Jira Cloud: a replacement after Data Center</h1>
+<p><strong>GitLab Connector for Jira</strong>, by votazz, receives GitLab push events through project webhooks and finds Jira issue keys in commit messages. According to its Marketplace listing, it logs those commits on the issues as comments, activity entries, worklogs or workflow transitions, linking back to GitLab. It also handles several issue keys in one commit, can restrict who sees the comments it writes to a project role, and offers optional AI commit summaries. The Marketplace shows about 160 installs.</p>
+<p>As of December 2026 the Marketplace lists <strong>no Cloud version</strong> of GitLab Connector for Jira, and we found no separate Cloud listing from votazz for it.</p>
+<p><strong>Git Links for Jira</strong> is our Git integration for Jira Cloud. It covers GitLab (SaaS and self-managed) as well as GitHub, Bitbucket Cloud and Azure DevOps. It works differently from the Connector, and the table below sets out where.</p>
+<p><a href="https://marketplace.atlassian.com/apps/1627974514/git-links-for-jira"><strong>Git Links on the Atlassian Marketplace &rarr;</strong></a></p>
+
+<h2>Why this matters now</h2>
+<p>Atlassian is retiring Data Center. New customers could no longer buy it after 30 March 2026. After 30 March 2028, existing customers can only renew: no new subscriptions, apps or user-tier expansions. On 28 March 2029, Data Center subscriptions and the Marketplace apps that go with them expire, and the sites become read-only. Bitbucket and Bamboo Data Center are exempt, but Jira is not. The dates and terms are on <a href="https://www.atlassian.com/licensing/data-center-end-of-life">Atlassian&rsquo;s Data Center end-of-life page</a>.</p>
+
+<h2>Check GitLab&rsquo;s own app first</h2>
+<p>GitLab publishes its own <em>GitLab for Jira Cloud</em> app on the Marketplace. If all you need is commits and merge requests showing up in Jira, try that before paying for anything. Git Links is for teams who want more on the issue itself, such as smart commits that are switched on per project, a repository browser, or JQL over Git activity.</p>
+
+<h2>Feature by feature</h2>
+<div class="scroll"><table>
+<tr><th>GitLab Connector for Jira (from its listing)</th><th>Git Links for Jira</th></tr>
+<tr><td>Commits that mention an issue key appear in Jira</td><td>Yes, on an issue panel: author, time, message, files changed and an inline diff, plus branches, merge requests and pipelines</td></tr>
+<tr><td>Each commit logged as a Jira comment or activity entry</td><td><strong>No.</strong> Commits are shown on the panel instead of being written as comments. A commit can still add a comment with the <code>#comment</code> smart commit</td></tr>
+<tr><td>Several issue keys in one commit message</td><td>Yes</td></tr>
+<tr><td>Workflow transitions from commit messages</td><td>Yes, with a smart commit naming the transition, such as <code>#in-review</code>. Off until a Jira or project administrator turns it on for that project</td></tr>
+<tr><td>Worklogs from commit messages</td><td>Yes, with the <code>#time</code> smart commit, on the same opt-in terms</td></tr>
+<tr><td>Restrict the comments it writes to a project role</td><td><strong>No.</strong> Instead, each repository is scoped to the Jira projects allowed to see it</td></tr>
+<tr><td>AI commit summaries</td><td><strong>No</strong></td></tr>
+<tr><td>Several issue key formats</td><td><strong>Standard Jira keys only</strong> (<code>PROJ-123</code>); lowercase keys are matched in branch names</td></tr>
+<tr><td>Push events through a GitLab project webhook</td><td>Yes, verified with a shared token, plus an hourly sync that catches anything a webhook missed</td></tr>
+<tr><td>Self-managed GitLab</td><td>Yes, over HTTPS. <strong>Not</strong> over SSH, and not on a server with a private or self-signed TLS certificate, because Forge cannot reach those</td></tr>
+<tr><td>Jira&rsquo;s built-in Development panel</td><td><strong>No.</strong> Forge apps cannot fill it. Git Links writes its own searchable fields instead, such as <code>gitHasCommits</code> and <code>gitOpenPullRequests</code></td></tr>
+</table></div>
+<p>Git Links also creates branches and merge requests from the issue and lets you browse a repository inside Jira; the <a href="/docs/jira-git-links.html">documentation</a> has the full list. It calls GitLab&rsquo;s API from Atlassian&rsquo;s Forge platform, so it does not hold the &ldquo;Runs on Atlassian&rdquo; badge.</p>
+
+<h2>Price</h2>
+<p>Git Links costs <strong>US$3 a month flat for 1&ndash;10 users</strong>, then US$0.90 per user per month for 11&ndash;100 users, falling in larger bands. Every feature is in that one edition.</p>
+
+<h2>Moving over</h2>
+<ul>
+<li><strong>Nothing the Connector wrote is lost.</strong> The comments, worklogs and transitions it made are ordinary Jira data and migrate with your issues. Its webhook settings and secrets do not migrate.</li>
+<li><strong>Re-connect each GitLab project.</strong> In Git Links, add a connection with a GitLab token, choose which Jira projects may see each repository, and add the webhook it gives you in GitLab. The hourly sync picks up existing commits.</li>
+<li><strong>Re-create your commit rules.</strong> If your team used commit messages to move issues or log time, turn on smart commits for those projects and allow each command family you want. Commands follow Jira&rsquo;s smart commit syntax (<code>#comment</code>, <code>#time 2h</code>, or <code>#</code> followed by a transition name), which may differ from what you used before, so tell your developers.</li>
+<li><strong>Delete the old webhooks</strong> in GitLab that pointed at your Data Center site once it is switched off.</li>
+</ul>
+<p><a href="https://marketplace.atlassian.com/apps/1627974514/git-links-for-jira"><strong>Try Git Links from the Marketplace &rarr;</strong></a> &middot; <a href="/docs/jira-git-links.html">Documentation</a> &middot; <a href="/docs/privacy-jira-git-links.html">Privacy policy</a></p>
+<p class="note">GitLab Connector for Jira is a product of votazz and a trademark of its owner. GitLab is a trademark of GitLab Inc. Jira is a trademark of Atlassian. We are not affiliated with any of them. GitLab Connector&rsquo;s features and install count are as published on its Marketplace listing when we checked on 3 December 2026, and its Cloud status is as the Marketplace showed then; both may have changed since. Corrections are welcome at support@twolittlemoons.com.</p>
+<footer>Published by Two Little Moons Consulting (ABN 49 732 400 198), Australia. Contact: support@twolittlemoons.com</footer>
+</body></html>

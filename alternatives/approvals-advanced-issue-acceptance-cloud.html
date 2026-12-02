@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approvals &ndash; Advanced Issue Acceptance for Jira Cloud: a replacement after Data Center</title>
+<meta name="description" content="Deviniti&rsquo;s Approvals &ndash; Advanced Issue Acceptance has no Cloud version. What it did, and what Countersign covers and does not on Jira Cloud, including approval by email.">
+<link rel="canonical" href="https://ethanj2k.github.io/alternatives/approvals-advanced-issue-acceptance-cloud.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Two Little Moons Consulting">
+<meta property="og:title" content="Approvals &ndash; Advanced Issue Acceptance on Jira Cloud: a replacement after Data Center">
+<meta property="og:description" content="Transition approvals on Jira Cloud after Data Center: an honest feature-by-feature look at Countersign.">
+<meta property="og:url" content="https://ethanj2k.github.io/alternatives/approvals-advanced-issue-acceptance-cloud.html">
+<meta property="og:image" content="https://ethanj2k.github.io/assets/jira-approvals/banner-1120x548.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css"></head><body>
+<nav><a href="/">Apps</a><a href="/privacy.html">Privacy policy</a><a href="/security.html">Security</a><a href="/dpa.html">DPA</a><a href="/terms.html">Terms of service</a><a href="/support.html">Support</a></nav>
+<h1>Approvals &ndash; Advanced Issue Acceptance for Jira Cloud: a replacement after Data Center</h1>
+<p><strong>Approvals &ndash; Advanced Issue Acceptance</strong>, by Deviniti, lets you require approvals before selected issue transitions can run. According to its Marketplace listing, you set an approval schema per project and issue type, say who may approve (for example by role or group) and how many approvals are needed, and invite reviewers by email. Reviewers can approve by email, revoke their approval, and must give a reason when they reject. A panel on the issue shows approvals received and still needed, and the approval history. The Marketplace shows about 150 installs.</p>
+<p>As of December 2026 the Marketplace lists <strong>no public Cloud version</strong> of it, and we found no separate Cloud listing from Deviniti for it.</p>
+<p><strong>Countersign: Approvals &amp; Sign-off for Jira</strong> is our approvals app for Jira Cloud. It is built and is <strong>awaiting Marketplace approval</strong>, so you cannot install it from the Marketplace yet. The <a href="/docs/jira-approvals.html">documentation</a> describes it in full, and you can email support@twolittlemoons.com to hear when it is listed.</p>
+<p><a href="/docs/jira-approvals.html"><strong>Countersign documentation &rarr;</strong></a></p>
+
+<h2>Why this matters now</h2>
+<p>Atlassian is retiring Data Center. New customers could no longer buy it after 30 March 2026. After 30 March 2028, existing customers can only renew: no new subscriptions, apps or user-tier expansions. On 28 March 2029, Data Center subscriptions and the Marketplace apps that go with them expire, and the sites become read-only. Bitbucket and Bamboo Data Center are exempt, but Jira is not. The dates and terms are on <a href="https://www.atlassian.com/licensing/data-center-end-of-life">Atlassian&rsquo;s Data Center end-of-life page</a>.</p>
+
+<h2>Feature by feature</h2>
+<div class="scroll"><table>
+<tr><th>Approvals &ndash; Advanced Issue Acceptance (from its listing)</th><th>Countersign</th></tr>
+<tr><td>Block selected transitions until they are approved</td><td>Yes. You add the &ldquo;Approval has been granted&rdquo; validator to the transition, so the gate also applies to bulk changes and the REST API</td></tr>
+<tr><td>Approval schemas per project and issue type</td><td>Yes: approval policies per project, each limited to the work types you choose</td></tr>
+<tr><td>Who may approve, for example by role or group</td><td>Yes: a person, a group, a project role, a user-picker field, the reporter, assignee, project lead, component lead, or the reporter&rsquo;s or assignee&rsquo;s manager</td></tr>
+<tr><td>Number of approvals required</td><td>Yes: everyone, any one, any N of M, a percentage, or weighted votes</td></tr>
+<tr><td>Invite reviewers by email, with a custom email template</td><td><strong>No.</strong> Forge apps cannot send email. Countersign asks Jira to send its own notification through your notification scheme, posts a comment naming the approver, and lists pending approvals on a &ldquo;My approvals&rdquo; page</td></tr>
+<tr><td>Approve from email</td><td><strong>No.</strong> Approvers need a Jira licence and approve in Jira</td></tr>
+<tr><td>Reviewers can revoke an approval</td><td>Only if the policy allows a change of mind; it is off by default. The trail keeps both decisions</td></tr>
+<tr><td>Reason required when rejecting</td><td>A comment can go with any decision. A stage can require a typed name and a comment on <em>every</em> decision, not on rejections alone</td></tr>
+<tr><td>Panel with approvals received and still needed</td><td>Yes</td></tr>
+<tr><td>Approval history on the issue</td><td>Yes, as an append-only, hash-chained audit trail you can export to CSV</td></tr>
+<tr><td>Multi-stage approvals, delegation, out-of-office cover, reminders, escalation</td><td>Yes. Not named in the Deviniti listing, so compare if you need them</td></tr>
+</table></div>
+<p>Countersign stores everything in your own site on Atlassian&rsquo;s Forge platform and declares no external network access.</p>
+
+<h2>Price</h2>
+<p>Countersign will cost <strong>US$3 a month flat for up to 10 users</strong>, then US$0.99 per user per month, falling in larger bands. One edition.</p>
+
+<h2>Moving over</h2>
+<ul>
+<li><strong>Approval schemas and history do not migrate.</strong> Deviniti&rsquo;s app has no Cloud version, so the Jira Cloud Migration Assistant has nothing to move them to. Export or screenshot each schema, and any approval history you must keep for audit, before Data Center goes read-only.</li>
+<li><strong>Re-create each schema as a Countersign policy</strong> in Project settings, with the same approvers, count and work types, then add the &ldquo;Approval has been granted&rdquo; validator to each gated transition.</li>
+<li><strong>Tell reviewers who approved by email</strong> that they will approve in Jira instead, and check each of them has a Jira licence.</li>
+<li>Approvals still in progress on the day you migrate will not come across. Finish them on Data Center, or start them again on Cloud.</li>
+</ul>
+<p><a href="/docs/jira-approvals.html"><strong>Countersign documentation &rarr;</strong></a> &middot; <a href="/docs/privacy-jira-approvals.html">Privacy policy</a></p>
+<p class="note">Approvals &ndash; Advanced Issue Acceptance is a product of Deviniti and a trademark of its owner. Jira is a trademark of Atlassian. We are not affiliated with Deviniti or Atlassian. Its features and install count are as published on its Marketplace listing when we checked on 3 December 2026, and its Cloud status is as the Marketplace showed then; both may have changed since. Corrections are welcome at support@twolittlemoons.com.</p>
+<footer>Published by Two Little Moons Consulting (ABN 49 732 400 198), Australia. Contact: support@twolittlemoons.com</footer>
+</body></html>

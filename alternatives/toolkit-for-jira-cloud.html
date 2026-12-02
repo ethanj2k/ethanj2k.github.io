@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toolkit for Jira for Jira Cloud: a replacement after Data Center</title>
+<meta name="description" content="Atlassian&rsquo;s Toolkit for Jira has no Cloud version. Last Word brings its support-desk fields to Jira Cloud. Which fields it covers, which it does not, and what to re-create.">
+<link rel="canonical" href="https://ethanj2k.github.io/alternatives/toolkit-for-jira-cloud.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Two Little Moons Consulting">
+<meta property="og:title" content="Toolkit for Jira on Jira Cloud: a replacement after Data Center">
+<meta property="og:description" content="Participants, last commented by, last public comment date, comment and attachment counts: the Toolkit fields on Jira Cloud, with the gaps listed.">
+<meta property="og:url" content="https://ethanj2k.github.io/alternatives/toolkit-for-jira-cloud.html">
+<meta property="og:image" content="https://ethanj2k.github.io/assets/jira-comment-fields/banner-1120x548.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css"></head><body>
+<nav><a href="/">Apps</a><a href="/privacy.html">Privacy policy</a><a href="/security.html">Security</a><a href="/dpa.html">DPA</a><a href="/terms.html">Terms of service</a><a href="/support.html">Support</a></nav>
+<h1>Toolkit for Jira for Jira Cloud: a replacement after Data Center</h1>
+<p><strong>Toolkit for Jira</strong> is a set of custom fields that Atlassian built for its own customer support and published for Jira Data Center. Its Marketplace listing describes grouping issues by participant and by the email domain of the reporter or assignee, a last public comment date that shows which issues are waiting on a reply, and counts of comments and attachments. The Marketplace shows about 3,900 installs.</p>
+<p>As of December 2026 the Marketplace lists <strong>no Cloud version</strong> of Toolkit for Jira, and no migration path for it. Filters, boards and dashboards built on those fields stop working when a site moves to Cloud.</p>
+<p><strong>Last Word: Comment &amp; Participant Fields for Jira</strong> is our app for exactly this. It is built and is <strong>awaiting Marketplace approval</strong>, so you cannot install it from the Marketplace yet. The <a href="/docs/jira-comment-fields.html">documentation</a> describes it in full, and you can email support@twolittlemoons.com to hear when it is listed.</p>
+<p><a href="/docs/jira-comment-fields.html"><strong>Last Word documentation &rarr;</strong></a></p>
+
+<h2>Why this matters now</h2>
+<p>Atlassian is retiring Data Center. New customers could no longer buy it after 30 March 2026. After 30 March 2028, existing customers can only renew: no new subscriptions, apps or user-tier expansions. On 28 March 2029, Data Center subscriptions and the Marketplace apps that go with them expire, and the sites become read-only. Bitbucket and Bamboo Data Center are exempt, but Jira is not. The dates and terms are on <a href="https://www.atlassian.com/licensing/data-center-end-of-life">Atlassian&rsquo;s Data Center end-of-life page</a>.</p>
+
+<h2>Field by field</h2>
+<p>Last Word&rsquo;s fields carry the names Toolkit users know, so most migrated filters read the same. Where a field behaves differently, the table says so.</p>
+<div class="scroll"><table>
+<tr><th>Toolkit-style field</th><th>Last Word</th></tr>
+<tr><td>Participants of an issue</td><td>Yes: the reporter, the assignee and everyone who has commented publicly, each once, up to 100 people (Jira&rsquo;s limit for a list field)</td></tr>
+<tr><td>Last commented by</td><td>Yes</td></tr>
+<tr><td>Last public comment date</td><td>Yes</td></tr>
+<tr><td>Days since last comment</td><td>Yes, shown as days on the work item. <strong>Searched as a date</strong> (<code>&lt; -7d</code>), not as a number, so a saved filter that used <code>&gt; 7</code> needs that change</td></tr>
+<tr><td>Last commented by a User Flag</td><td><strong>Defined differently.</strong> Cloud has no jira-developers group, so the flag is true when the last public comment came from the reporter or a portal customer</td></tr>
+<tr><td>Number of comments</td><td>Yes, public comments only</td></tr>
+<tr><td>Number of attachments</td><td>Yes</td></tr>
+<tr><td>Date of First Response</td><td>Yes: when somebody other than the reporter first commented publicly</td></tr>
+<tr><td>Message Custom Field (for edit)</td><td>Yes, as plain text set in the field&rsquo;s context, shown as a notice on the create screen and the customer portal</td></tr>
+<tr><td>Message Custom Field (for view)</td><td><strong>No</strong></td></tr>
+<tr><td>Domain of Reporter, Domain of Assignee</td><td><strong>No.</strong> Jira Cloud hides email addresses by default</td></tr>
+<tr><td>Username of last updater or commenter, User Property Field</td><td><strong>No</strong></td></tr>
+<tr><td>Restricted comments and internal notes</td><td><strong>Never counted.</strong> The values are ordinary fields anyone who can open the work item can read, so a restricted comment must not leak through them</td></tr>
+<tr><td>Comments written by Automation or bots</td><td>Counted in the number of comments and the dates, but never the last commenter, a participant or the first response</td></tr>
+</table></div>
+<p>Values are written to Jira&rsquo;s index within seconds of a change, so JQL, boards and CSV exports see them without a reindex.</p>
+
+<h2>Price</h2>
+<p>Last Word will be <strong>free for up to 10 users</strong>, then US$0.65 per user per month for 11&ndash;100 users, falling in every band after that. One edition.</p>
+
+<h2>Moving over</h2>
+<ul>
+<li><strong>Field values do not migrate.</strong> Toolkit for Jira has no Cloud version, so its fields arrive on Cloud empty or not at all. Last Word creates its own fields; its admin page then fills in existing work items for any JQL scope you give it, or every work item if you leave the scope empty.</li>
+<li><strong>Re-point your filters.</strong> Saved filters, board quick filters and dashboard gadgets that used a Toolkit field need to refer to Last Word&rsquo;s field of the same name. Change any &ldquo;Days since last comment&rdquo; filter to the date form.</li>
+<li><strong>Re-create Message fields.</strong> Write each create-screen message again in the new field&rsquo;s context, one context per project and work type where they differ. HTML from the Data Center field is not carried over.</li>
+<li>Make a list of filters, boards and dashboards that use Toolkit fields while Data Center is still running.</li>
+</ul>
+<p><a href="/docs/jira-comment-fields.html"><strong>Last Word documentation &rarr;</strong></a> &middot; <a href="/docs/privacy-jira-comment-fields.html">Privacy policy</a></p>
+<p class="note">Toolkit for Jira is a product of Atlassian and Jira is a trademark of Atlassian. We are not affiliated with Atlassian. Toolkit for Jira&rsquo;s features and install count are as published on its Marketplace listing when we checked on 3 December 2026, and its Cloud status is as the Marketplace showed then; both may have changed since. Corrections are welcome at support@twolittlemoons.com.</p>
+<footer>Published by Two Little Moons Consulting (ABN 49 732 400 198), Australia. Contact: support@twolittlemoons.com</footer>
+</body></html>

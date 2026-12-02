@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TimeWise Timesheets for Jira Cloud: a replacement after Data Center</title>
+<meta name="description" content="TimeWise (DragonSoft) has no Cloud version. What it did, and what Honest Timesheets covers and does not on Jira Cloud: planning, approvals, reminders, cost and reports.">
+<link rel="canonical" href="https://ethanj2k.github.io/alternatives/timewise-timesheets-cloud.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Two Little Moons Consulting">
+<meta property="og:title" content="TimeWise Timesheets on Jira Cloud: a replacement after Data Center">
+<meta property="og:description" content="TimeWise is Data Center only. An honest feature-by-feature look at Honest Timesheets as its Cloud replacement.">
+<meta property="og:url" content="https://ethanj2k.github.io/alternatives/timewise-timesheets-cloud.html">
+<meta property="og:image" content="https://ethanj2k.github.io/assets/jira-timesheets/banner-1120x548.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css"></head><body>
+<nav><a href="/">Apps</a><a href="/privacy.html">Privacy policy</a><a href="/security.html">Security</a><a href="/dpa.html">DPA</a><a href="/terms.html">Terms of service</a><a href="/support.html">Support</a></nav>
+<h1>TimeWise Timesheets for Jira Cloud: a replacement after Data Center</h1>
+<p><strong>TimeWise &ndash; Timesheets with Plan and WorkLog for Jira</strong>, by DragonSoft, is a worklog-based app for planning and tracking time. According to its Marketplace listing, it lets you plan and log work in personal, project and team calendars. It adds optional time approval per project, reminders, holidays and personal time off, permissions to log or plan for others, teams, and time and cost reports that can be shared or sent on a schedule. The Marketplace shows about 125 installs.</p>
+<p>As of December 2026 the Marketplace lists <strong>no Cloud version</strong> of TimeWise, and we found no separate Cloud listing for it from DragonSoft.</p>
+<p><strong>Honest Timesheets for Jira</strong> is our timesheet app for Jira Cloud. It works on Jira&rsquo;s own worklogs, so the hours you log stay in Jira whatever app you use.</p>
+<p><a href="https://marketplace.atlassian.com/apps/2086043/honest-timesheets-for-jira"><strong>Honest Timesheets on the Atlassian Marketplace &rarr;</strong></a></p>
+
+<h2>Why this matters now</h2>
+<p>Atlassian is retiring Data Center. New customers could no longer buy it after 30 March 2026. After 30 March 2028, existing customers can only renew: no new subscriptions, apps or user-tier expansions. On 28 March 2029, Data Center subscriptions and the Marketplace apps that go with them expire, and the sites become read-only. Bitbucket and Bamboo Data Center are exempt, but Jira is not. The dates and terms are on <a href="https://www.atlassian.com/licensing/data-center-end-of-life">Atlassian&rsquo;s Data Center end-of-life page</a>.</p>
+
+<h2>Feature by feature</h2>
+<div class="scroll"><table>
+<tr><th>TimeWise (from its listing)</th><th>Honest Timesheets</th></tr>
+<tr><td>Plan and log work</td><td>Yes. Plan time ahead on an issue and compare planned with actual. Plans are kept apart from worklogs, so reported hours stay a record of work done</td></tr>
+<tr><td>Calendar views</td><td>Yes: grid, calendar and list views of the same period, plus timers</td></tr>
+<tr><td>Team view of workload</td><td>Yes: totals per person for the period, missing-time flags, approval status and cost</td></tr>
+<tr><td>Time approval per project, batch submission, one-click approve and reject</td><td>Yes: multi-stage approval chains by user or project role, a period frozen once submitted, and bulk approve</td></tr>
+<tr><td>Delegated and scheduled auto-review</td><td><strong>No.</strong> Every approval is made by a person, and nobody can approve their own hours unless the project allows it</td></tr>
+<tr><td>Reminders when worklogs are missing</td><td>Yes, for anyone under their expected hours, in the app and optionally as a Jira notification</td></tr>
+<tr><td>Holidays</td><td>Yes: public holidays and expected hours per weekday, set per project and per person</td></tr>
+<tr><td>Personal time off</td><td><strong>No</strong> separate leave records, so a missing-time reminder can flag someone who was on leave</td></tr>
+<tr><td>Log or plan time for others</td><td><strong>No.</strong> Every worklog is created as the person signed in, so it is always authored by whoever did the work</td></tr>
+<tr><td>Teams with their own permissions</td><td><strong>No</strong> separate teams. Views and approvals follow Jira projects and project roles</td></tr>
+<tr><td>Time and cost reports</td><td>Yes: grouped by project, issue, epic, user, day, month, billable or your own worklog attributes, with charge-out rates per person</td></tr>
+<tr><td>Share, schedule or export reports</td><td>Saved reports and CSV export. <strong>No</strong> scheduled sending: a Forge app cannot send email</td></tr>
+<tr><td>Open REST API</td><td><strong>No</strong> API of its own. Worklogs are standard Jira worklogs, readable through Jira&rsquo;s API, and nine JQL fields make timesheet status searchable</td></tr>
+</table></div>
+
+<h2>Price</h2>
+<p>Honest Timesheets is <strong>free for up to 10 users</strong>, then US$0.40 per user per month for 11&ndash;100 users, falling in larger bands. One edition.</p>
+
+<h2>Moving over</h2>
+<ul>
+<li><strong>Logged hours migrate; TimeWise&rsquo;s own data does not.</strong> Worklogs are Jira data and come across with your issues. Plans, approval states, teams, rates and saved reports belong to TimeWise and have no Cloud home, so export the ones you need while Data Center is running.</li>
+<li><strong>Re-create in Honest Timesheets:</strong> each project&rsquo;s working pattern and holidays, the approval chain, charge-out rates, any worklog attributes (such as account or activity), and the reports you run regularly.</li>
+<li><strong>Close off approvals first.</strong> Decide which periods count as approved before you migrate; Honest Timesheets starts with no approval history.</li>
+<li>People who logged time on someone else&rsquo;s behalf will need that person to log it themselves.</li>
+</ul>
+<p><a href="https://marketplace.atlassian.com/apps/2086043/honest-timesheets-for-jira"><strong>Try Honest Timesheets from the Marketplace &rarr;</strong></a> &middot; <a href="/docs/jira-timesheets.html">Documentation</a> &middot; <a href="/docs/privacy-jira-timesheets.html">Privacy policy</a></p>
+<p class="note">TimeWise is a product of DragonSoft and a trademark of its owner. Jira is a trademark of Atlassian. We are not affiliated with DragonSoft or Atlassian. TimeWise&rsquo;s features and install count are as published on its Marketplace listing when we checked on 3 December 2026, and its Cloud status is as the Marketplace showed then; both may have changed since. Corrections are welcome at support@twolittlemoons.com.</p>
+<footer>Published by Two Little Moons Consulting (ABN 49 732 400 198), Australia. Contact: support@twolittlemoons.com</footer>
+</body></html>

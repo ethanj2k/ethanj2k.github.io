@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ethanj2k.github.io/</loc><lastmod>2026-09-18</lastmod></url>
+  <url><loc>https://ethanj2k.github.io/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://ethanj2k.github.io/dpa.html</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://ethanj2k.github.io/privacy.html</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://ethanj2k.github.io/security.html</loc><lastmod>2026-11-27</lastmod></url>
@@ -38,4 +38,9 @@
   <url><loc>https://ethanj2k.github.io/guides/time-in-status-jira-cloud.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://ethanj2k.github.io/guides/email-a-jira-issue.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://ethanj2k.github.io/guides/clone-epic-with-children.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ethanj2k.github.io/alternatives/charting-for-jira-cloud.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ethanj2k.github.io/alternatives/toolkit-for-jira-cloud.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ethanj2k.github.io/alternatives/gitlab-connector-for-jira-cloud.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ethanj2k.github.io/alternatives/approvals-advanced-issue-acceptance-cloud.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ethanj2k.github.io/alternatives/timewise-timesheets-cloud.html</loc><lastmod>2026-12-03</lastmod></url>
 </urlset>

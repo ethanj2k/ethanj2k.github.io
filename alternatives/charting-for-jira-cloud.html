@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charting for Jira for Jira Cloud: a replacement after Data Center</title>
+<meta name="description" content="Atlassian&rsquo;s Charting for Jira has no Cloud version. What it did, what Jira Cloud already has built in, and what Agile Gadgets covers and does not when you move off Data Center.">
+<link rel="canonical" href="https://ethanj2k.github.io/alternatives/charting-for-jira-cloud.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Two Little Moons Consulting">
+<meta property="og:title" content="Charting for Jira on Jira Cloud: a replacement after Data Center">
+<meta property="og:description" content="Charting for Jira is Data Center only. An honest look at replacing its pie charts and time-in-workflow charts on Jira Cloud.">
+<meta property="og:url" content="https://ethanj2k.github.io/alternatives/charting-for-jira-cloud.html">
+<meta property="og:image" content="https://ethanj2k.github.io/assets/jira-gadgets/banner-1120x548.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css"></head><body>
+<nav><a href="/">Apps</a><a href="/privacy.html">Privacy policy</a><a href="/security.html">Security</a><a href="/dpa.html">DPA</a><a href="/terms.html">Terms of service</a><a href="/support.html">Support</a></nav>
+<h1>Charting for Jira for Jira Cloud: a replacement after Data Center</h1>
+<p><strong>Charting for Jira</strong> is Atlassian&rsquo;s own app of extra charts and reports for Jira Data Center. Its Marketplace listing describes it as &ldquo;various charts and reports for Jira&rdquo; and names two features: building your own pie charts for a project, and measuring how much time is spent in each step of the workflow. The Marketplace shows about 4,400 installs.</p>
+<p>As of December 2026 the Marketplace lists <strong>no Cloud version</strong> of Charting for Jira, and no migration path for it. When a site moves to Cloud, its Charting gadgets do not come across.</p>
+<p>This page sets out what <strong>Agile Gadgets for Jira</strong>, our dashboard gadget app for Jira Cloud, covers of that, and what it does not.</p>
+<p><a href="https://marketplace.atlassian.com/apps/2920720203/agile-gadgets-for-jira"><strong>Agile Gadgets on the Atlassian Marketplace &rarr;</strong></a></p>
+
+<h2>Why this matters now</h2>
+<p>Atlassian is retiring Data Center. New customers could no longer buy it after 30 March 2026. After 30 March 2028, existing customers can only renew: no new subscriptions, apps or user-tier expansions. On 28 March 2029, Data Center subscriptions and the Marketplace apps that go with them expire, and the sites become read-only. Bitbucket and Bamboo Data Center are exempt, but Jira is not. The dates and terms are on <a href="https://www.atlassian.com/licensing/data-center-end-of-life">Atlassian&rsquo;s Data Center end-of-life page</a>.</p>
+
+<h2>Check what Jira Cloud already has first</h2>
+<p>Jira Cloud comes with dashboard gadgets of its own, including a Pie Chart, Created vs. Resolved, Average Age, Resolution Time and Time Since chart. If those are the charts your teams actually look at, you may not need an app at all. Go through your Data Center dashboards gadget by gadget before you buy anything, ours included.</p>
+
+<h2>What Agile Gadgets covers, and what it does not</h2>
+<p>Charting for Jira&rsquo;s listing names only the two features below, so the table goes no further on its side. For any other Charting gadget on your dashboards, compare it with our <a href="/docs/jira-gadgets.html">gadget list</a> directly.</p>
+<div class="scroll"><table>
+<tr><th>What you need</th><th>Agile Gadgets</th></tr>
+<tr><td>Pie charts of a project&rsquo;s issues by a field</td><td>Yes. The issue statistics gadget counts issues, or sums story points, by any field over a board, project, saved filter or JQL query, as a pie, bar chart, table or heatmap, in one or two dimensions</td></tr>
+<tr><td>Time spent in each workflow step</td><td>Yes. The time in status gadget gives the mean and percentiles per status, on a working calendar that can skip nights, weekends and public holidays</td></tr>
+<tr><td>Other Charting for Jira gadgets</td><td>Compare with our gadget list; Charting&rsquo;s listing does not name the rest, so we cannot say</td></tr>
+<tr><td>Sprint, epic and release burndown and burnup, velocity, cumulative flow, cycle time, aging work in progress, throughput</td><td>Yes, all rebuilt from Jira&rsquo;s issue history</td></tr>
+<tr><td>A gadget that filters the other gadgets on the dashboard</td><td><strong>No.</strong> Forge gadgets cannot talk to each other. Named shared filters are the closest we can offer: save a query once and point several gadgets at it</td></tr>
+<tr><td>Very large result sets</td><td><strong>Limited.</strong> One gadget covers up to 1,500 issues where it replays history and 3,000 where it reads current values; past that it asks you to narrow the query</td></tr>
+<tr><td>Downloads and scatter control chart inside the gadget</td><td><strong>No.</strong> PNG and CSV downloads and the scatter control chart are on the app&rsquo;s own page, not in the gadget</td></tr>
+<tr><td>Editing issues from a chart</td><td><strong>No.</strong> Agile Gadgets is read-only</td></tr>
+</table></div>
+
+<h2>Price</h2>
+<p>Agile Gadgets is <strong>free for up to 10 users</strong>, then US$0.60 per user per month (US$0.50 per user per month billed annually). One edition: all twenty gadgets are included at every size.</p>
+
+<h2>Moving over</h2>
+<ul>
+<li><strong>Gadget settings do not migrate.</strong> Charting for Jira has no Cloud version, so the Jira Cloud Migration Assistant has nothing to move its gadgets to. Your dashboards arrive without them. List each Charting gadget, with its filter and settings, before you migrate.</li>
+<li><strong>Your filters do migrate</strong> with your Jira data, so re-creating a chart is usually a matter of adding the gadget and pointing it at the same filter.</li>
+<li><strong>Check the numbers side by side</strong> while Data Center is still running. Agile Gadgets measures time in status from each issue&rsquo;s history in the viewer&rsquo;s timezone, so its figures may not match an older chart&rsquo;s exactly.</li>
+<li>Install it alongside Jira&rsquo;s built-in gadgets on your Cloud site and try it on a real dashboard before your Data Center date.</li>
+</ul>
+<p><a href="https://marketplace.atlassian.com/apps/2920720203/agile-gadgets-for-jira"><strong>Try Agile Gadgets from the Marketplace &rarr;</strong></a> &middot; <a href="/docs/jira-gadgets.html">Documentation</a> &middot; <a href="/docs/privacy-jira-gadgets.html">Privacy policy</a></p>
+<p class="note">Charting for Jira is a product of Atlassian and Jira is a trademark of Atlassian. We are not affiliated with Atlassian. Charting for Jira&rsquo;s features and install count are as published on its Marketplace listing when we checked on 3 December 2026, and its Cloud status is as the Marketplace showed then; both may have changed since. Corrections are welcome at support@twolittlemoons.com.</p>
+<footer>Published by Two Little Moons Consulting (ABN 49 732 400 198), Australia. Contact: support@twolittlemoons.com</footer>
+</body></html>
