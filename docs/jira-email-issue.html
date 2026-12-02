@@ -11,7 +11,7 @@
 <li>Open any work item.</li>
 <li>Choose <strong>Mailpost &mdash; Email This Work Item</strong> from the work item's action menu (the <strong>&hellip;</strong> button).</li>
 <li>Pick recipients, choose a template or write the message, and send.</li>
-<li>The record of what was sent appears in the <strong>Mailpost for Jira</strong> panel on that work item.</li>
+<li>The record of what was sent appears in the <strong>Mailpost</strong> panel on that work item.</li>
 </ol>
 <h3>3. Templates and rules</h3>
 <ol>
@@ -22,7 +22,7 @@
 <h3>4. Optional: inbound mail</h3>
 <p>Off by default. Turn it on to have replies land on the work item they name as comments, and other mail become work items in a project you choose. You need an account with a mail service that has an inbound webhook; Postmark's inbound stream posts the format Mailpost reads. The service calls Mailpost, so receiving mail needs no egress.</p>
 <ol>
-<li>Go to <strong>Settings (cog) &rarr; Apps &rarr; Mailpost for Jira &rarr; Inbound mail</strong>.</li>
+<li>Go to <strong>Settings (cog) &rarr; Apps &rarr; Mailpost &rarr; Inbound mail</strong>.</li>
 <li>Generate the inbound secret and copy the webhook URL it shows. Treat that URL as a credential: it is shown once.</li>
 <li>Paste the URL into your mail service's inbound webhook setting.</li>
 <li>Switch on <strong>Accept inbound mail</strong>, optionally name a project for new work items, and save.</li>
