@@ -66,6 +66,19 @@ work item it came from.</p>
 else.</p>
 <p><strong>Field overrides.</strong> Set a value on every copy — a fix version, a label, a component —
 at clone time.</p>
+<p><strong>Status, through the workflow.</strong> Jira does not let an app set a status when it creates
+a work item, so Ditto creates the copy and then follows the target workflow's own
+transitions, up to ten, to a status with the <strong>same name</strong> as the original's. If the
+target workflow has no status of that name, it goes to the nearest status in the same
+category (To Do, In Progress or Done), and the job log says it matched by category. The
+original's resolution is set on the way into the final status when that transition
+offers it. Ditto never fills in a required field to get through a transition screen.
+Status moves need your Transition Issues permission in the target project, and a
+resolution is set only if you also have Resolve Issues. Ditto only goes looking for a
+route when it has confirmed the target workflow has the status; a copy that cannot get
+there may be left part-way along its workflow, and the job log names the status it is
+really in and why. This is on by default; untick it to leave every copy in the
+workflow's first status.</p>
 <p><strong>Sprint placement, best-effort.</strong> A sprint id means nothing on another board, so Ditto
 matches by <strong>name</strong>, prefers an open sprint, and will not put work into a finished one.
 See the limits below: this one is not always available, and the app tells you when it
@@ -104,10 +117,16 @@ stored by us.</p>
   projects rebuild one from its schemes, workflows, boards and work items. Ditto clones
   <strong>work items</strong>, in bulk and across project types. It does not copy schemes, workflows,
   screens, permissions, board configuration or automation rules.</li>
-<li><strong>Status, resolution and history are not copied.</strong> Every copy starts in the first
-  status of the target project's workflow. Jira does not let an app set a status at
-  creation; some cloners move each copy through the workflow afterwards, and Ditto does
-  not. If your copies must arrive already in progress or done, Ditto will not do that.</li>
+<li><strong>Status is best-effort, and history is not copied.</strong> Status is reached by following
+  the target workflow, so a copy whose workflow has no route to the original's status
+  within ten transitions, or whose only route needs a field the copy has no value for,
+  does not get there; it may stop part-way. The job log lists each one. Change history,
+  created dates and work logs are not copied.</li>
+<li><strong>Workflow conditions are not checked against you.</strong> Your Transition Issues and
+  Resolve Issues permissions are checked when you start the clone, but a clone that
+  continues in the background moves copies as the Ditto app, so a workflow condition
+  that would stop you personally (for example "only the assignee may approve") does not
+  stop the copy. Untick status copying where that matters.</li>
 <li><strong>Sprint placement is not available on every site.</strong> The Jira Software board API is
   not reliably reachable by Forge apps; where it is refused, your clone still runs, the
   copies land in the backlog, and the job says so explicitly.</li>
