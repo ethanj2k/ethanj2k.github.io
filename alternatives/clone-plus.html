@@ -36,7 +36,7 @@
 <tr><td>Team-managed &harr; company-managed</td><td>Yes. Fields are matched by name and type against the target's create screen; dropdown, version, component and priority values are matched by name</td><td>Not stated on the listing</td></tr>
 <tr><td>Preview of what won't come across, before anything is written</td><td>Yes: fields with no home in the target, oversized attachments and missing sprints are named, then listed again in the job log</td><td>Edit field values before cloning</td></tr>
 <tr><td>Attachments, links, watchers, comments</td><td>Attachments (10 MB per file by default) and links, yes. Comments and watchers optional and off by default; comments appear under the name of whoever ran the clone</td><td>Yes</td></tr>
-<tr><td>Status</td><td><strong>No.</strong> Copies start in the target workflow's first status</td><td>Not stated on the listing</td></tr>
+<tr><td>Status</td><td>Yes (December 2026): each copy is moved to the original's status through the target workflow, with resolution set where the transition offers it</td><td>Not stated on the listing</td></tr>
 <tr><td>Sprints</td><td>Best effort, by sprint name, where the site lets Forge apps reach the board API</td><td>Not stated on the listing</td></tr>
 <tr><td>Admin-defined clone templates and defaults</td><td><strong>No</strong></td><td>Yes</td></tr>
 <tr><td>Find what a job created</td><td>Yes, in JQL: <code>dittoJob ~ "&lt;job id&gt;"</code></td><td>Not stated on the listing</td></tr>
@@ -48,7 +48,7 @@
 <h2 id="weaker">Where Ditto is weaker</h2>
 <ul>
 <li><strong>No clone templates.</strong> Clone Plus lets an admin define clone operations with defaults, conditions and dynamically filled fields. In Ditto each person chooses their options when they clone.</li>
-<li><strong>Status, resolution, history and worklogs are not copied.</strong> Every copy starts in the target workflow's first status. Jira does not let an app set a status when it creates a work item, but an app can move the copy through the workflow afterwards, as Deep Clone for Jira now does; Ditto does not.</li>
+<li><strong>History and worklogs are not copied.</strong> Status and resolution are: Jira does not let an app set a status when it creates a work item, so Ditto moves each copy through the target workflow afterwards, up to ten transitions per copy. A copy whose workflow has no route there stays where it stopped, and the job log says so.</li>
 <li><strong>Copied comments are not attributed to their original authors.</strong> Clone Plus can keep each comment's original author and date. Ditto cannot: a Forge app can't post a comment as another person, so copied comments appear under the name of whoever ran the clone, and comments are off by default.</li>
 <li><strong>No project cloning.</strong> Ditto clones work items, not a project's schemes, workflows, boards or automation.</li>
 <li><strong>Sprint placement may not work on your site.</strong> On some sites Atlassian refuses Forge apps access to the Jira Software board API; the clone still runs and the copies go to the backlog.</li>

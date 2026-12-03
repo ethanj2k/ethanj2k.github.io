@@ -38,7 +38,7 @@
 <tr><td>Issue links and web links</td><td>Yes. Links between work items in the same job point at the copies</td><td>See their documentation</td></tr>
 <tr><td>Rename as you copy, set a field on every copy</td><td>Yes</td><td>Yes, and transform field values</td></tr>
 <tr><td>Comments</td><td>Optional, off by default; shown under the name of whoever ran the clone</td><td>Yes</td></tr>
-<tr><td>Status</td><td><strong>No.</strong> Copies start in the target workflow's first status</td><td>Yes: each copy is moved to the original's status by following up to ten workflow transitions (added December 2026)</td></tr>
+<tr><td>Status</td><td>Yes (December 2026): each copy is moved to the original's status by following the target workflow's transitions, up to ten per copy, with resolution set where the transition offers it</td><td>Yes: each copy is moved to the original's status by following up to ten workflow transitions (added December 2026)</td></tr>
 <tr><td>Sprints</td><td>Best effort, by sprint name, where the site lets Forge apps reach the board API</td><td>Yes, including as part of project templates</td></tr>
 <tr><td>Copy a whole project, including configuration</td><td><strong>No</strong></td><td>Yes: schemes, workflows, components, versions, and the boards and filters of company-managed projects. By its own documentation, automation rules and work item layouts are not copied</td></tr>
 <tr><td>Clone between Jira Cloud sites</td><td><strong>No</strong></td><td>Yes</td></tr>
@@ -51,7 +51,7 @@
 <h2 id="weaker">Where Ditto is weaker</h2>
 <p>Deep Clone does a lot more. Choose it if you need any of these:</p>
 <ul>
-<li><strong>Status.</strong> Deep Clone now moves each copy to the original's status by following up to ten workflow transitions. Every Ditto copy starts in the target workflow's first status, and Ditto does not copy resolution, history or worklogs. If your copies need to arrive already in progress or done, this is the gap you will notice first.</li>
+<li><strong>History and worklogs.</strong> Both apps now move each copy to the original's status through the workflow. Ditto does not copy a work item's history or worklogs.</li>
 <li><strong>Project cloning and project templates.</strong> Deep Clone rebuilds a company-managed project's schemes, workflows, boards and filters. Ditto clones work items only, not schemes, workflows, screens, permissions, boards or automation rules.</li>
 <li><strong>Cloning between Jira sites</strong>, or migrating and consolidating sites. Ditto works within one site.</li>
 <li><strong>Comments attributed properly.</strong> Ditto's copied comments appear under the name of whoever ran the clone, which is why they are off by default.</li>
